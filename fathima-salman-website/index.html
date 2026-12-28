@@ -626,12 +626,12 @@ window.CARD_SPRIG = '';
     }
     evBox.innerHTML = h;
   }
-  var ct = $('contact');
-  if (ct) {
-    if (C.contact) {
-      var a = $('contactLink'); a.textContent = C.contact; a.href = 'tel:' + String(C.contact).replace(/[^\d+]/g, '');
-    } else ct.innerHTML = 'For any help on the day, call ' + val('', 'Contact number');
-  }
+  // var ct = $('contact');
+  // if (ct) {
+  //   if (C.contact) {
+  //     var a = $('contactLink'); a.textContent = C.contact; a.href = 'tel:' + String(C.contact).replace(/[^\d+]/g, '');
+  //   } else ct.innerHTML = 'For any help on the day, call ' + val('', 'Contact number');
+  // }
 
   /* ---- Dress code ---- */
   var dc = C.dress || {}, sw = $('swatches');

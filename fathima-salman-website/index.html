@@ -401,7 +401,7 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--wine)}
   <form class="rv">
     <label for="wName">Your name<input id="wName" name="wName" autocomplete="name"></label>
     <label for="wMsg">Your wishes<textarea id="wMsg" name="wMsg" placeholder="Write a few words for the couple"></textarea></label>
-    <a class="btn wine" id="wBtn" target="_blank" rel="noopener">Send wishes on WhatsApp</a>
+    <a class="btn wine" id="wBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg>Send wishes on WhatsApp</a>
     <p class="wnote">Your message opens in WhatsApp, ready to send.</p>
   </form>
 </section>
@@ -456,11 +456,11 @@ window.WEDDING = {
 
   events: [
     { title: "Nikah", arabic: "عقد النكاح", start: "2027-01-10T10:00:00+05:30", end: "2027-01-10T11:00:00+05:30",
-      timeText: "10:00 AM", venue: "Bride's residence", area: "Athazhakunnu, Kannur", mapsUrl:"https://maps.app.goo.gl/SbJUfbyxroxQ57fC7" },
+      timeText: "10:00 AM", venue: "Fathima Nivas", area: "Shadulipalli", mapsUrl:"https://maps.app.goo.gl/SbJUfbyxroxQ57fC7" },
     { title: "Wedding reception", arabic: "حفل الزفاف", start: "2027-01-10T12:30:00+05:30", end: "2027-01-10T15:00:00+05:30",
-      timeText: "12:30 PM to 3:00 PM", venue: "Bride's residence", area: "Athazhakunnu, Kannur", mapsUrl:"https://maps.app.goo.gl/SbJUfbyxroxQ57fC7" }
+      timeText: "12:30 PM to 3:00 PM", venue: "Fathima Nivas", area: "Shadulipalli", mapsUrl:"https://maps.app.goo.gl/SbJUfbyxroxQ57fC7" }
   ],
-  contact: "9746188093",             // phone number for guests
+  contact: "9496667971",             // phone number for guests
 
   families: {
     groom: { relation: "Son of", parents: "Late Habeeb & Muneera", house: "", place: "", extra: [] },
@@ -479,9 +479,12 @@ window.WEDDING = {
     english: "May Allah bless you both, pour His blessings upon you, and bring you together in goodness."
   },
 
-  wishes: false,             // false removes the "Send your wishes" section
+  wishes: true,              // false removes the "Send your wishes" section
   shareButton: false,        // false removes the WhatsApp button in the footer
-  wishesTo: "",              // WhatsApp number that receives wishes, digits with country code. Empty lets the guest pick a chat.
+  wishesTo: "919496667971",  // bride's WhatsApp
+  wishesEvent: "Nikah",
+  wishesButton: "Send wishes to the bride",
+  wishesNote: "Your wish opens in the bride's WhatsApp chat. Tap send there to deliver it.",
   instagram: "",             // Instagram link for the footer button. Empty hides it.
   inviteUrl: "",             // this page's own web address, used in shared messages and calendar entries
   music: { src: "media/music.mp3", startOnFirstTap: true },   // plays from the guest's first tap; empty src hides the button
@@ -669,11 +672,19 @@ window.CARD_SPRIG = '';
   function wish() {
     if (!wb) return;
     var n = wn ? wn.value.replace(/^\s+|\s+$/g, '') : '', m = wm ? wm.value.replace(/^\s+|\s+$/g, '') : '';
-    wb.href = wa('Assalamu alaikum! ' + (n ? 'This is ' + n + '. ' : '') + 'Wishes for ' + D.couple + ':\n\n' + (m || 'May Allah bless you both and unite you in goodness.'));
+    /* WhatsApp formatting: *bold*, _italic_ */
+    wb.href = wa(
+      'Assalamu Alaikum \uD83E\uDD0D\n\n' +
+      '*Wishes for ' + D.couple + '*\n' +
+      '_' + (C.wishesEvent || 'Wedding') + ' \u00b7 ' + D.long + '_\n\n' +
+      (m || 'May Allah bless you both, shower His blessings upon you, and unite you in goodness.') + '\n\n' +
+      '\u2014 ' + (n || 'A well-wisher'));
   }
   if (wn) { wn.addEventListener('input', wish); wn.addEventListener('keyup', wish); }
   if (wm) { wm.addEventListener('input', wish); wm.addEventListener('keyup', wish); }
   each('form', function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+  if (wb && C.wishesButton) wb.lastChild.nodeValue = C.wishesButton;
+  var wnote = document.querySelector('.wnote'); if (wnote && C.wishesNote) wnote.textContent = C.wishesNote;
   wish();
 
   /* ---- Footer links ---- */
